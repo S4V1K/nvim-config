@@ -1,6 +1,6 @@
 <?php
 $t = date("H");
-echo "<p>The hour (of the server) is " . $t; 
+echo "<p>The hour (of the server) is " . $t;
 echo ", and will give the following message:</p>";
 
 if ($t < "10") {
@@ -10,4 +10,3 @@ if ($t < "10") {
 } else {
     echo "Have a good night!";
 }
-?>

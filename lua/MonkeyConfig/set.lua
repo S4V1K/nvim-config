@@ -8,6 +8,13 @@ vim.lsp.enable("docker_compose_ls")
 vim.lsp.enable("ts_ls")
 vim.opt.guicursor = ""
 
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "netrw",
+	callback = function()
+		vim.wo.statuscolumn = "%l %s"
+	end,
+})
+vim.g.netrw_bufsettings = "noma nomod nu rnu nobl nowrap ro"
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
