@@ -4,11 +4,6 @@ return {
 	dependencies = { "nvim-lua/plenary.nvim" },
 	config = function()
 		local harpoon = require("harpoon")
-		harpoon:setup({})
-
-		-- basic telescope configuration
-		local conf = require("telescope.config").values
-		local harpoon = require("harpoon")
 		harpoon:setup()
 
 		vim.keymap.set("n", "<leader>a", function()

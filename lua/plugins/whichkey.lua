@@ -52,7 +52,7 @@ return {
             { "R", desc = "Treesitter Search" },
 
             -- Netrw
-            { "pv", desc = "Open netrw (Ex)" },
+            { "<leader>pv", desc = "Open netrw (Ex)" },
         },
     },
 }

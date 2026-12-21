@@ -19,13 +19,12 @@ vim.opt.smartindent = true
 
 vim.opt.wrap = false
 
-vim.diagnostic.enable = true
 vim.diagnostic.config({
 	virtual_lines = true,
 })
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/vim/undodir"
+vim.opt.undodir = os.getenv("HOME") .. "/.nvim/undodir"
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false
@@ -41,7 +40,10 @@ vim.opt.updatetime = 50
 
 vim.opt.colorcolumn = "80"
 
+-- Лидеры задаются до загрузки lazy.nvim (init.lua требует этот файл первым),
+-- чтобы <leader> в маппингах раскрывался корректно.
 vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
 
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
@@ -56,6 +58,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	},
 	callback = function()
 		vim.opt_local.tabstop = 2
+		vim.opt_local.softtabstop = 2
 		vim.opt_local.shiftwidth = 2
 		vim.opt_local.expandtab = true
 	end,
