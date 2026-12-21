@@ -13,14 +13,18 @@ return {
 
         -- 1. Настройка mason-nvim-dap (установка и регистрация адаптеров)
         -- mason-nvim-dap сам создаёт dap.adapters.* для этих пакетов,
-        -- поэтому вручную адаптеры объявлять не нужно
+        -- поэтому вручную адаптеры объявлять не нужно.
+        -- ВАЖНО: ensure_installed принимает ИМЕНА АДАПТЕРОВ nvim-dap
+        -- (ключи внутренней таблицы cppdbg/php/coreclr/js/codelldb...), а не
+        -- mason-пакеты: с "php-debug-adapter"/"netcoredbg"/"js-debug-adapter"
+        -- маппинг не находился и установка молча не происходила (проверено
+        -- fresh-boot: доезжал только codelldb).
         require("mason-nvim-dap").setup({
-            -- Адаптеры, которые нужно установить автоматически
             ensure_installed = {
-                "php-debug-adapter", -- для PHP
-                "netcoredbg", -- для C#
-                "codelldb", -- для Rust
-                "js-debug-adapter", -- для JavaScript / TypeScript
+                "php", -- -> php-debug-adapter (Xdebug)
+                "coreclr", -- -> netcoredbg (C#)
+                "codelldb", -- -> codelldb (Rust/C/C++)
+                "js", -- -> js-debug-adapter (JS/TS)
             },
             automatic_installation = true,
         })

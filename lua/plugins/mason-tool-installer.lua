@@ -28,8 +28,8 @@ return {
             "stylua",
             "blade-formatter",
             "pint",
-            -- DAP-адаптеры (codelldb, js-debug-adapter, php-debug-adapter, netcoredbg)
-            -- ставит mason-nvim-dap — см. lua/plugins/dap.lua
+            -- DAP-адаптеры ставит mason-nvim-dap по именам адаптеров
+            -- (cppdbg/pwa-node) — см. lua/plugins/dap.lua
         },
         auto_update = false, -- можно включить, если хотите автообновление
         run_on_start = true, -- устанавливать/проверять при старте Neovim
