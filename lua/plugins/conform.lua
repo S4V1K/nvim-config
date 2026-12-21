@@ -31,6 +31,12 @@ return {
 			yaml = { "prettier" },
 			typescriptreact = { "prettier" },
 			javascriptreact = { "prettier" },
+			rust = { "rustfmt" },
+		},
+		formatters = {
+			stylua = {
+				prepend_args = { "--indent-type", "Spaces", "--indent-width", "4" },
+			},
 		},
 	},
 }
