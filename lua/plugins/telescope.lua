@@ -33,6 +33,13 @@ return {
 			"<cmd>Telescope live_grep<cr>",
 			desc = "Live Grep",
 		},
+		{
+			"<leader>pt",
+			function()
+				require("telescope.builtin").lsp_type_definitions()
+			end,
+			desc = "Type definitions (LSP)",
+		},
 	},
 	opts = {
 		-- defaults и pickers — соседи, оба на верхнем уровне
