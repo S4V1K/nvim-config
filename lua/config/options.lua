@@ -1,5 +1,5 @@
 -- lua/config/options.lua
--- Общие настройки Neovim (бывш. lua/savik/set.lua без плагино-привязанного)
+-- Общие настройки Neovim
 
 -- Лидеры должны быть заданы до lazy.setup(), этот файл грузится первым в init.lua
 vim.g.mapleader = " "
@@ -26,7 +26,9 @@ vim.diagnostic.config({
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.nvim/undodir"
+-- undo-файлы переехали из ~/vim/undodir; явный stdpath("state"),
+-- чтобы не зависеть от дефолтов разных версий
+vim.opt.undodir = vim.fn.stdpath("state") .. "/undodir"
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false

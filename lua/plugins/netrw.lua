@@ -4,7 +4,7 @@ return {
         "nvim-mini/mini.icons",
     },
     keys = {
-        -- открытая папка в netrw, переехала из savik/set.lua
+        -- открыть netrw в текущей директории
         { "<leader>pv", vim.cmd.Ex, desc = "Netrw (Ex)" },
     },
     opts = {
