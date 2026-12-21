@@ -1,11 +1,3 @@
-vim.lsp.enable("bashls")
-vim.lsp.enable("pylsp")
-vim.lsp.enable("lua_ls")
-vim.lsp.enable("intelephense")
-vim.lsp.enable("clangd")
-vim.lsp.enable("dockerls")
-vim.lsp.enable("docker_compose_ls")
-vim.lsp.enable("ts_ls")
 vim.opt.guicursor = ""
 
 vim.api.nvim_create_autocmd("FileType", {

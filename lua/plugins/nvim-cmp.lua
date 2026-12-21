@@ -30,11 +30,7 @@ return {
 		signature = { enabled = true },
 	},
 	config = function(_, opts)
-		-- Инициализируем LuaSnip и загружаем сниппеты из friendly-snippets
-		require("luasnip").setup({})
-		require("luasnip.loaders.from_vscode").lazy_load()
-
-		-- Применяем настройки blink.cmp
+		-- LuaSnip уже инициализирован в lua/plugins/LuaSnip.lua
 		require("blink.cmp").setup(opts)
 	end,
 }

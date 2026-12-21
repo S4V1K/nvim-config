@@ -1,41 +1,41 @@
 return {
 	"folke/trouble.nvim",
 	opts = {
-		focus = true, -- забирать фокус при открытии
+		focus = true,
 		win = {
 			type = "split",
-			position = "right", -- вертикальный сплит справа
+			position = "right",
 		},
 	},
 	cmd = "Trouble",
 	keys = {
 		{
-			"<leader>pd",
+			"<leader>xd",
 			"<cmd>Trouble diagnostics toggle<cr>",
 			desc = "Diagnostics (Trouble)",
 		},
 		{
-			"<leader>pD",
+			"<leader>xD",
 			"<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
 			desc = "Buffer Diagnostics (Trouble)",
 		},
 		{
-			"<leader>pS",
-			"<cmd>Trouble symbols toggle<cr>", -- focus=false убран, чтобы фокус тоже забирался
+			"<leader>xS",
+			"<cmd>Trouble symbols toggle<cr>",
 			desc = "Symbols (Trouble)",
 		},
 		{
-			"<leader>pl",
-			"<cmd>Trouble lsp toggle win.position=right<cr>",
+			"<leader>xl",
+			"<cmd>Trouble lsp toggle<cr>",
 			desc = "LSP Definitions / references / ... (Trouble)",
 		},
 		{
-			"<leader>pL",
+			"<leader>xL",
 			"<cmd>Trouble loclist toggle<cr>",
 			desc = "Location List (Trouble)",
 		},
 		{
-			"<leader>pq",
+			"<leader>xq",
 			"<cmd>Trouble qflist toggle<cr>",
 			desc = "Quickfix List (Trouble)",
 		},
