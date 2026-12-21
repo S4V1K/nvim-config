@@ -10,7 +10,6 @@ return {
 		spec = {
 			{ "<leader>c", group = "Code (conform)" },
 			{ "<leader>d", group = "Debug (DAP)" },
-			{ "<leader>g", group = "Git (fugitive)" },
 			{ "<leader>p", group = "Telescope" },
 			{ "<leader>t", group = "Test (neotest)" },
 			{ "<leader>x", group = "Trouble" },

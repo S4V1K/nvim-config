@@ -1,4 +1,4 @@
 return {
-    "tpope/vim-fugitive",
-    lazy = false, -- чтобы :Git была доступна сразу, а не только после <leader>gs
+	"tpope/vim-fugitive",
+	lazy = false, -- :Git доступна сразу; отдельных клавиш нет — работаем командой
 }

@@ -4,6 +4,15 @@
 return {
 	"neovim/nvim-lspconfig",
 	config = function()
+		-- В Neovim 0.11+ gd, K, [d, ]d, [D, ]D и семейство «gr*» уже
+		-- замаплены из коробки. Наши gd/K/[d/]d им дублировали роль, а
+		-- глобальные gra/gri/... превращали нажатие `gr` в ожидание
+		-- timeoutlen (префикс-конфликт). Дефолтное семейство отключаем —
+		-- действия живут под нашими клавишами.
+		for _, k in ipairs({ "gra", "gri", "grr", "grt", "grn", "grx" }) do
+			pcall(vim.keymap.del, { "n", "v" }, k)
+		end
+
 		vim.api.nvim_create_autocmd("LspAttach", {
 			callback = function(args)
 				local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -17,14 +26,19 @@ return {
 					vim.keymap.set(modes, lhs, rhs, { buffer = buf, desc = desc })
 				end
 
+				-- [d/]d намеренно не маппим — штатные дефолты 0.11+ покрывают
+
 				if has("definitionProvider") then
 					map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+				end
+				if has("hoverProvider") then
+					map("n", "K", vim.lsp.buf.hover, "Hover documentation")
 				end
 				if has("referencesProvider") then
 					map("n", "gr", vim.lsp.buf.references, "Find references")
 				end
-				if has("hoverProvider") then
-					map("n", "K", vim.lsp.buf.hover, "Hover documentation")
+				if has("codeActionProvider") then
+					map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
 				end
 				if has("declarationProvider") then
 					map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
@@ -40,14 +54,6 @@ return {
 						vim.lsp.buf.format({ async = true })
 					end, "Format (LSP)")
 				end
-
-				-- goto_prev/goto_next deprecated в 0.13, каноничный способ — jump()
-				map("n", "[d", function()
-					vim.diagnostic.jump({ count = -1, float = true })
-				end, "Previous diagnostic")
-				map("n", "]d", function()
-					vim.diagnostic.jump({ count = 1, float = true })
-				end, "Next diagnostic")
 			end,
 		})
 	end,
