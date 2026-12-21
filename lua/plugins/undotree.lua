@@ -1,8 +1,14 @@
 return {
-  "jiaoshijie/undotree",
-  ---@module 'undotree.collector'
-  ---@type UndoTreeCollector.Opts
-  opts = {
-    -- your options
-  },
- }
+	"jiaoshijie/undotree",
+	dependencies = { "nvim-lua/plenary.nvim" },
+	keys = {
+		{
+			"<leader>u",
+			function()
+				require("undotree").toggle()
+			end,
+			desc = "Undotree",
+		},
+	},
+	opts = {},
+}

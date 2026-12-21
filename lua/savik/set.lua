@@ -21,6 +21,7 @@ vim.opt.wrap = false
 
 vim.diagnostic.config({
 	virtual_lines = true,
+	severity_sort = true,
 })
 vim.opt.swapfile = false
 vim.opt.backup = false
@@ -45,7 +46,7 @@ vim.opt.colorcolumn = "80"
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, { desc = "Netrw (Ex)" })
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = {
