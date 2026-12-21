@@ -20,6 +20,10 @@ return {
         -- маппинг не находился и установка молча не происходила (проверено
         -- fresh-boot: доезжал только codelldb).
         require("mason-nvim-dap").setup({
+            -- КРИТИЧНО: без ключа handlers плагин вообще не вызывает
+            -- setup_handlers(), т.е. НЕ регистрирует dap.adapters.* для уже
+            -- установленных пакетов (пустой таблицы достаточно).
+            handlers = {},
             ensure_installed = {
                 "php", -- -> php-debug-adapter (Xdebug)
                 "coreclr", -- -> netcoredbg (C#)
@@ -44,6 +48,35 @@ return {
         end
         dap.listeners.before.event_exited["dapui_config"] = function()
             dapui.close()
+        end
+
+        -- 3b. JS/TS: mason-nvim-dap v1 умеет СТАВИТЬ js-debug-adapter (ключ 'js'),
+        -- но не регистрировать его: в его mappings/adapters/ нет файла js.lua.
+        -- Поэтому адаптер объявлен вручную (пакет всё равно ставит mason).
+        dap.adapters["pwa-node"] = {
+            type = "server",
+            host = "localhost",
+            port = "${port}",
+            executable = {
+                -- mason кладёт bash-шим с именем пакета (он запускает
+                -- node .../js-debug/src/dapDebugServer.js); каталог js-debug —
+                -- это npm-модуль, на него указывать нельзя (так было в старых
+                -- ручных адаптерах, которые, выходит, не работали)
+                command = vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug-adapter",
+                args = { "${port}" },
+            },
+        }
+        local js_launch = {
+            name = "Launch file (pwa-node)",
+            type = "pwa-node",
+            request = "launch",
+            program = "${file}",
+            cwd = "${workspaceFolder}",
+            sourceMaps = true,
+            runtimeExecutable = "node",
+        }
+        for _, ft in ipairs({ "javascript", "javascriptreact", "typescript", "typescriptreact" }) do
+            dap.configurations[ft] = { js_launch }
         end
 
         -- 4. Конфигурации для PHP (Yii2 / Xdebug)
