@@ -15,8 +15,9 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- `mapleader`/`maplocalleader` are set in lua/savik/set.lua, which is
--- required before this file from init.lua.
+-- Настройки (включая vim.g.mapleader) — в lua/config/options.lua,
+-- он загружается из init.lua до этого файла, что обязательно:
+-- lazy.nvim раскрывает <leader> в маппингах в момент setup().
 
 -- Setup lazy.nvim
 require("lazy").setup({

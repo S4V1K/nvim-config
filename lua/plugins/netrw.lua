@@ -3,6 +3,10 @@ return {
     dependencies = {
         "nvim-mini/mini.icons",
     },
+    keys = {
+        -- открытая папка в netrw, переехала из savik/set.lua
+        { "<leader>pv", vim.cmd.Ex, desc = "Netrw (Ex)" },
+    },
     opts = {
         use_devicons = true,
         -- Можно добавить свои маппинги (см. ниже)
